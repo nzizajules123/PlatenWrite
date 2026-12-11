@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A brass-rimmed typewriter key with a "P" legend. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- shadow -->
+    <group android:translateY="4">
+        <path
+            android:fillColor="#66000000"
+            android:pathData="M54,54m-23,0a23,23 0,1 1,46 0a23,23 0,1 1,-46 0" />
+    </group>
+    <!-- brass rim -->
+    <path
+        android:fillColor="#FFC9A13F"
+        android:pathData="M54,54m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0" />
+    <path
+        android:fillColor="#FFF1D98A"
+        android:pathData="M54,54m-24,0a24,24 0,0 1,48 0l-3,0a21,21 0,0 0,-42 0z" />
+    <!-- face -->
+    <path
+        android:fillColor="#FF151312"
+        android:pathData="M54,54m-19.5,0a19.5,19.5 0,1 1,39 0a19.5,19.5 0,1 1,-39 0" />
+    <!-- P legend -->
+    <path
+        android:fillColor="#FFEFE6CF"
+        android:pathData="M47,42h9.5c5,0 8,2.8 8,7s-3,7 -8,7h-4.5v8h3v2.5h-10v-2.5h2.5v-19.5h-2.5zM52,44.5v9h4.2c2.9,0 4.6,-1.6 4.6,-4.5s-1.7,-4.5 -4.6,-4.5z" />
+</vector>

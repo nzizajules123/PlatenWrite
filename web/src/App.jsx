@@ -1,0 +1,353 @@
+import React from 'react'
+import {
+  CheckCircle2,
+  Cpu,
+  Download,
+  FileText,
+  Flame,
+  Github,
+  Keyboard,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Stamp,
+  Volume2,
+} from 'lucide-react'
+import InteractiveTypewriterDemo from './components/InteractiveTypewriterDemo'
+
+const APK_DOWNLOAD_URL =
+  'https://github.com/nzizajules123/PlatenWrite/releases/latest/download/Platen-v1.0.0.apk'
+const GITHUB_REPO_URL = 'https://github.com/nzizajules123/PlatenWrite'
+
+const FEATURES = [
+  {
+    icon: Keyboard,
+    title: 'System-Wide Android Keyboard',
+    desc: 'Replaces your default phone keyboard across WhatsApp, Messages, Notes, Gmail, and every app via native InputMethodService.',
+  },
+  {
+    icon: Volume2,
+    title: 'Zero-Lag SoundPool Audio',
+    desc: 'Pre-loaded mechanical key strikes with pitch randomization (0.95–1.05x), carriage return slide, and margin bell ding at char 45.',
+  },
+  {
+    icon: Cpu,
+    title: '2 GB & 4 GB+ RAM Optimized',
+    desc: 'Auto-detects device RAM to scale audio sample rate (22 kHz / 44.1 kHz), cache Canvas shaders, and cooperate with Android onTrimMemory.',
+  },
+  {
+    icon: Stamp,
+    title: 'Draggable Stamps & Wax Seals',
+    desc: 'Stamp DRAFT, CONFIDENTIAL, URGENT, dynamic DATE, and embossed crimson wax seals onto textured deckled rag paper.',
+  },
+  {
+    icon: Flame,
+    title: 'Lamp Mode Focus Spotlight',
+    desc: 'Draws a warm radial spotlight centered on your active typing cursor and smoothly brightens back up after 2.5 seconds of pause.',
+  },
+  {
+    icon: FileText,
+    title: 'PDF & PNG Sheet Export',
+    desc: 'Render your stamped typography, deckled paper texture, and wax seals into a shareable A4 PDF or crisp PNG in one tap.',
+  },
+]
+
+const KEYBOARD_EXTRAS = [
+  'Spacebar left/right cursor swipe',
+  'Swipe-left on Backspace to delete whole words',
+  'Long-press vowels & punctuation for accents (á, é, ñ, —, …)',
+  'Built-in 4-category vintage Emoji drawer',
+  'Auto-capitalization & double-space period',
+  'Compact / Standard / Tall keyboard height modes',
+]
+
+export default function App() {
+  return (
+    <div className="min-h-screen flex flex-col">
+      {/* Top Navigation */}
+      <header className="sticky top-0 z-40 backdrop-blur-md bg-mahogany-950/85 border-b border-brass-dark/40">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full brass-rim p-[2px] shadow-md">
+              <div className="w-full h-full rounded-full key-concave flex items-center justify-center font-typewriter text-brass-bright text-lg">
+                P
+              </div>
+            </div>
+            <div>
+              <span className="font-typewriter text-lg tracking-wider text-paper-light">PLATEN</span>
+              <span className="ml-2 hidden sm:inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded border border-brass-dark text-brass-bright">
+                1930 · Android IME
+              </span>
+            </div>
+          </div>
+
+          <nav className="hidden md:flex items-center gap-6 text-xs font-mono tracking-wider text-paper-edge">
+            <a href="#demo" className="hover:text-brass-bright transition">
+              LIVE DEMO
+            </a>
+            <a href="#features" className="hover:text-brass-bright transition">
+              FEATURES
+            </a>
+            <a href="#performance" className="hover:text-brass-bright transition">
+              2GB–4GB+ RAM
+            </a>
+            <a href="#install" className="hover:text-brass-bright transition">
+              INSTALL GUIDE
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="p-2 rounded-lg border border-brass-dark/70 text-paper-edge hover:text-brass-bright hover:border-brass-mid transition"
+              aria-label="GitHub Repository"
+            >
+              <Github className="w-4 h-4" />
+            </a>
+            <a
+              href={APK_DOWNLOAD_URL}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg brass-rim text-enamel-deep font-mono font-bold text-xs tracking-wider shadow-lg hover:brightness-110 transition"
+            >
+              <Download className="w-4 h-4" />
+              INSTALL APK
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero + Live Interactive Demo */}
+      <main className="flex-1">
+        <section id="demo" className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 lg:pt-16">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            {/* Left Copy & Install CTA */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mahogany-800/80 border border-brass-dark/80 text-xs font-mono text-brass-bright">
+                <Sparkles className="w-3.5 h-3.5" />
+                Android 8.0+ · Kotlin & Jetpack Compose · Works on 2GB+ RAM
+              </div>
+
+              <h1 className="font-typewriter text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] text-paper-light">
+                A 1930s Portable Typewriter for Every Android App.
+              </h1>
+
+              <p className="font-mono text-sm sm:text-base leading-relaxed text-paper-edge/90 max-w-xl">
+                <strong className="text-paper-light">Platen</strong> replaces your glass phone keyboard with
+                brass-rimmed mechanical keys, zero-lag clack acoustics, crisp haptics, and a full vintage writing
+                studio—engineered to glide smoothly on <span className="text-brass-bright">2 GB RAM</span> phones as
+                well as <span className="text-brass-bright">4 GB+</span> flagships.
+              </p>
+
+              {/* Primary Install & Demo Buttons */}
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <a
+                  href={APK_DOWNLOAD_URL}
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl brass-rim text-enamel-deep font-mono font-bold text-sm tracking-wider shadow-[0_12px_30px_rgba(232,202,114,0.22)] hover:brightness-110 active:translate-y-0.5 transition"
+                >
+                  <Download className="w-5 h-5" />
+                  DOWNLOAD APK (v1.0.0)
+                </a>
+
+                <a
+                  href="#install"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-brass-mid/70 bg-mahogany-900/70 text-brass-bright font-mono font-bold text-xs tracking-wider hover:bg-mahogany-800 transition"
+                >
+                  <Smartphone className="w-4 h-4" />
+                  HOW TO INSTALL
+                </a>
+              </div>
+
+              {/* Trust / Compatibility Strip */}
+              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-brass-dark/40">
+                <div>
+                  <div className="font-typewriter text-xl text-brass-bright">2GB+</div>
+                  <div className="font-mono text-[11px] text-paper-edge/75">RAM Ready (Auto Lite)</div>
+                </div>
+                <div>
+                  <div className="font-typewriter text-xl text-brass-bright">API 26–35</div>
+                  <div className="font-mono text-[11px] text-paper-edge/75">Android 8 to 15</div>
+                </div>
+                <div>
+                  <div className="font-typewriter text-xl text-brass-bright">100%</div>
+                  <div className="font-mono text-[11px] text-paper-edge/75">Offline & Private</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Interactive Live Phone Demo */}
+            <div className="lg:col-span-6">
+              <InteractiveTypewriterDemo />
+            </div>
+          </div>
+        </section>
+
+        {/* Features Grid */}
+        <section id="features" className="py-20 bg-mahogany-900/60 border-y border-brass-dark/35">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="text-center max-w-2xl mx-auto mb-14">
+              <p className="font-mono text-xs tracking-[0.25em] text-brass-bright uppercase mb-2">
+                Crafted Mechanism
+              </p>
+              <h2 className="font-typewriter text-3xl sm:text-4xl text-paper-light">
+                Every Keystroke Feels Physical
+              </h2>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {FEATURES.map(({ icon: Icon, title, desc }) => (
+                <div
+                  key={title}
+                  className="p-6 rounded-2xl bg-enamel-black/85 border border-brass-dark/55 hover:border-brass-mid transition shadow-xl"
+                >
+                  <div className="w-11 h-11 rounded-xl brass-rim p-[1.5px] mb-4">
+                    <div className="w-full h-full rounded-[10px] bg-enamel-deep flex items-center justify-center text-brass-bright">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                  </div>
+                  <h3 className="font-typewriter text-lg text-paper-light mb-2">{title}</h3>
+                  <p className="font-mono text-xs leading-relaxed text-paper-edge/80">{desc}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Daily-driver keyboard strip */}
+            <div className="mt-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-[#1a110b] via-[#22150d] to-[#1a110b] border border-brass-mid/40">
+              <h3 className="font-typewriter text-xl text-brass-bright mb-4">
+                Built to Replace Your Daily Phone Keyboard
+              </h3>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {KEYBOARD_EXTRAS.map((item) => (
+                  <div key={item} className="flex items-start gap-2.5 font-mono text-xs text-paper-light/90">
+                    <CheckCircle2 className="w-4 h-4 text-brass-bright shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2GB RAM vs 4GB+ RAM Performance Architecture */}
+        <section id="performance" className="py-20 max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <p className="font-mono text-xs tracking-[0.25em] text-brass-bright uppercase mb-2">
+              Zero Lag Engineering
+            </p>
+            <h2 className="font-typewriter text-3xl sm:text-4xl text-paper-light">
+              Smooth on 2 GB RAM. Rich on 4 GB+ RAM.
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="p-7 rounded-2xl bg-enamel-black/90 border border-brass-mid/60 shadow-xl">
+              <div className="inline-block px-3 py-1 rounded bg-brass-mid/20 border border-brass-bright/50 font-mono text-[11px] font-bold text-brass-bright mb-4">
+                AUTO LITE TIER · 2 GB RAM PHONES
+              </div>
+              <ul className="space-y-3 font-mono text-xs text-paper-edge/90">
+                <li className="flex gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-brass-bright shrink-0" />
+                  <span>22.05 kHz IME-only SoundPool subset (50% less audio RAM, instant load)</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-brass-bright shrink-0" />
+                  <span>Pre-cached brass key & desk shaders via Compose drawWithCache</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-brass-bright shrink-0" />
+                  <span>Zero-allocation CharArray text rendering prevents GC stutters</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-brass-bright shrink-0" />
+                  <span>Slim IME header & onTrimMemory() buffer release so Android never kills it</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="p-7 rounded-2xl bg-enamel-black/90 border border-brass-dark/70 shadow-xl">
+              <div className="inline-block px-3 py-1 rounded bg-mahogany-800 border border-brass-dark font-mono text-[11px] font-bold text-paper-light mb-4">
+                BALANCED & FULL TIERS · 4 GB – 12 GB RAM
+              </div>
+              <ul className="space-y-3 font-mono text-xs text-paper-edge/90">
+                <li className="flex gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-brass-bright shrink-0" />
+                  <span>Full 44.1 kHz 12-stream stereo mechanical audio engine</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-brass-bright shrink-0" />
+                  <span>70ms swinging metallic type-bar animation in both Studio and IME</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-brass-bright shrink-0" />
+                  <span>High-density rag paper fibers, full key specular highlights & Lamp Mode</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-brass-bright shrink-0" />
+                  <span>Manual Performance Tier toggle in Settings (Auto / 2GB Lite / Full)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 3-Step Install Guide */}
+        <section id="install" className="py-20 bg-mahogany-900/70 border-t border-brass-dark/40">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <p className="font-mono text-xs tracking-[0.25em] text-brass-bright uppercase mb-2">
+              Get Started in 60 Seconds
+            </p>
+            <h2 className="font-typewriter text-3xl sm:text-4xl text-paper-light mb-10">
+              Install Platen on Your Android
+            </h2>
+
+            <div className="grid md:grid-cols-3 gap-5 text-left mb-10">
+              {[
+                {
+                  step: '01',
+                  title: 'Download APK',
+                  body: 'Tap the Download APK button to save Platen-v1.0.0.apk directly to your Android phone and tap to install.',
+                },
+                {
+                  step: '02',
+                  title: 'Enable Keyboard',
+                  body: 'Open Platen, tap "Open Keyboard Settings", and toggle on Platen Typewriter in Android settings.',
+                },
+                {
+                  step: '03',
+                  title: 'Switch & Type',
+                  body: 'Tap "Choose Keyboard" and pick Platen Typewriter to use it in WhatsApp, Notes, and every app.',
+                },
+              ].map((s) => (
+                <div key={s.step} className="p-6 rounded-2xl bg-enamel-black/90 border border-brass-dark/60">
+                  <div className="font-mono text-xs font-bold tracking-widest text-brass-bright mb-2">
+                    STEP {s.step}
+                  </div>
+                  <h3 className="font-typewriter text-lg text-paper-light mb-2">{s.title}</h3>
+                  <p className="font-mono text-xs leading-relaxed text-paper-edge/80">{s.body}</p>
+                </div>
+              ))}
+            </div>
+
+            <a
+              href={APK_DOWNLOAD_URL}
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl brass-rim text-enamel-deep font-mono font-bold text-sm tracking-wider shadow-[0_14px_35px_rgba(232,202,114,0.28)] hover:brightness-110 transition"
+            >
+              <Download className="w-5 h-5" />
+              INSTALL PLATEN-v1.0.0.APK
+            </a>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="py-8 border-t border-brass-dark/35 bg-mahogany-950 text-center font-mono text-xs text-paper-edge/65">
+        <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span>PLATEN · 1930s Portable Typewriter & Android IME</span>
+          <a href={GITHUB_REPO_URL} target="_blank" rel="noreferrer" className="text-brass-bright hover:underline">
+            github.com/nzizajules123/PlatenWrite
+          </a>
+        </div>
+      </footer>
+    </div>
+  )
+}
