@@ -91,9 +91,9 @@ class PlatenInputMethodService :
         }
 
         return PlatenImeComposeView(this).apply {
-            setViewTreeLifecycleOwner(this)
-            setViewTreeViewModelStoreOwner(this)
-            setViewTreeSavedStateRegistryOwner(this)
+            setViewTreeLifecycleOwner(this@PlatenInputMethodService)
+            setViewTreeViewModelStoreOwner(this@PlatenInputMethodService)
+            setViewTreeSavedStateRegistryOwner(this@PlatenInputMethodService)
         }
     }
 
