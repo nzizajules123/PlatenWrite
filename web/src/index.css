@@ -4,24 +4,30 @@
 
 @layer base {
   body {
-    background-color: #120804;
+    background-color: #0c0806;
+    color: #faf5e8;
     background-image:
-      radial-gradient(ellipse at 50% 0%, rgba(217, 155, 78, 0.14), transparent 55%),
+      radial-gradient(ellipse 75% 45% at 22% 0%, rgba(232, 197, 103, 0.13), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 82% 12%, rgba(23, 84, 63, 0.22), transparent 60%),
       repeating-linear-gradient(
         180deg,
-        rgba(84, 48, 27, 0.18) 0px,
-        rgba(43, 22, 12, 0.12) 14px,
-        rgba(18, 8, 4, 0.25) 28px
+        rgba(69, 46, 32, 0.14) 0px,
+        rgba(21, 14, 10, 0.08) 18px,
+        rgba(12, 8, 6, 0.22) 36px
       );
   }
 }
 
 .brass-rim {
-  background: linear-gradient(135deg, #e8ca72 0%, #b58c38 35%, #684d19 72%, #c9a13f 100%);
+  background: linear-gradient(135deg, #f5dc8e 0%, #c89d3c 38%, #75561b 74%, #e5be5c 100%);
+}
+
+.emerald-glass {
+  background: linear-gradient(135deg, #1f6e53 0%, #114232 55%, #09241b 100%);
 }
 
 .key-concave {
-  background: radial-gradient(circle at 50% 62%, #242220 0%, #11100f 75%, #080807 100%);
+  background: radial-gradient(circle at 50% 62%, #24211e 0%, #11100e 74%, #070706 100%);
 }
 
 .paper-deckle {

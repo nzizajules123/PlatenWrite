@@ -4,33 +4,40 @@ export default {
   theme: {
     extend: {
       colors: {
-        mahogany: {
-          950: '#120804',
-          900: '#1D0E07',
-          800: '#2B160C',
-          700: '#3E2213',
-          600: '#54301B',
+        espresso: {
+          950: '#0C0806',
+          900: '#150E0A',
+          800: '#21150E',
+          700: '#312016',
+          600: '#452E20',
         },
         brass: {
-          bright: '#E8CA72',
-          mid: '#B58C38',
-          dark: '#684D19',
-          deep: '#3D2C0C',
+          light: '#F5DC8E',
+          bright: '#E8C567',
+          mid: '#C29638',
+          dark: '#75561B',
+          deep: '#3D2B0B',
         },
-        paper: {
-          light: '#F3EAD4',
-          base: '#EBE0C5',
-          edge: '#D3C19C',
+        emeraldLamp: {
+          900: '#0D2F24',
+          700: '#17543F',
+          500: '#2A8263',
+          300: '#64C7A2',
+        },
+        ivory: {
+          light: '#FAF5E8',
+          base: '#EFE4CA',
+          muted: '#C8B99B',
         },
         enamel: {
-          sheen: '#2C2A28',
-          black: '#141312',
-          deep: '#090909',
+          sheen: '#2B2825',
+          black: '#131210',
+          deep: '#080807',
         },
         wax: {
-          crimson: '#8C1414',
-          highlight: '#C9302C',
-          deep: '#4D0808',
+          crimson: '#961A18',
+          highlight: '#D13B34',
+          deep: '#4F0A0A',
         },
       },
       fontFamily: {
